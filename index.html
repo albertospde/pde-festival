@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PDE Festival</title>
 <link rel="icon" type="image/png" href="logo/favicon-64.png">
+<!-- Accesso condiviso col PDE Hub (kit: si collega, non si copia): se la sessione del Hub c'è già il login non
+     compare; chi non è abilitato vede il popup del kit. I dati restano protetti dalle RLS (ff_abilitato). -->
+<script src="https://albertospde.github.io/pde-hub/assets/pde-accesso.js" data-login="#login"></script>
 <!-- Logo condiviso delle app PDE (kit del PDE Hub) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://albertospde.github.io/pde-hub/assets/pde-app-logo.css">
@@ -51,21 +54,42 @@ a{color:var(--blu);}
 .muted{color:var(--muted);}
 .hidden{display:none !important;}
 
-/* ── Header ── */
-header{background:var(--header);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:20;}
-/* I colori del logo PDE sono pensati per il bianco: sempre dentro un riquadro bianco */
-.logo-box{background:#fff;border-radius:8px;padding:5px 12px;display:inline-flex;align-items:center;}
-html[data-theme="light"] header .logo-box{padding-left:0;}
-nav{display:flex;gap:4px;margin-left:12px;}
-.nav-btn{background:none;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500;}
-.nav-btn:hover{color:var(--text);background:var(--card-2);}
-.nav-btn.active{color:#fff;background:var(--blu);}
-.hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+/* ── Barra unica in alto (come PDE Hub): sezioni a sinistra, menu utente a destra ── */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:50px;padding:0 16px 0 20px;
+  background:var(--header);border-bottom:1px solid var(--border);}
+.topbar nav{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;}
+.nav-btn{padding:6px 12px;border-radius:999px;border:1px solid rgba(0,180,232,.35);background:rgba(0,180,232,.10);
+  color:var(--text);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;}
+.nav-btn:hover{background:rgba(0,180,232,.20);border-color:rgba(0,180,232,.6);}
+.nav-btn.active{background:linear-gradient(135deg,#1f6fe5 0%,#00b4e8 100%);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(0,120,220,.35);}
+html[data-theme="light"] .nav-btn{background:rgba(31,111,229,.07);border-color:rgba(31,111,229,.28);}
+html[data-theme="light"] .nav-btn:hover{background:rgba(31,111,229,.14);}
+html[data-theme="light"] .nav-btn.active{background:linear-gradient(135deg,#1f6fe5 0%,#00b4e8 100%);border-color:transparent;color:#fff;}
+.topbar-right{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+/* menu utente: tema, cambia password, esci */
+.user-menu-wrap{position:relative;}
+.user-btn{display:flex;align-items:center;gap:8px;background:var(--card-2);border:1px solid var(--border);color:var(--muted);
+  border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;}
+.user-btn:hover{color:var(--text);border-color:var(--blu);}
+.user-btn svg{width:14px;height:14px;fill:currentColor;}
+.user-dd{position:absolute;top:calc(100% + 8px);right:0;min-width:260px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:none;z-index:50;}
+.user-dd.open{display:block;}
+.user-dd-email{padding:12px 16px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);word-break:break-all;}
+.dd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);}
+.dd-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.dd-item{display:flex;align-items:center;gap:10px;padding:11px 16px;font-size:13px;color:var(--text);cursor:pointer;border:none;background:none;width:100%;text-align:left;}
+.dd-item:hover{background:var(--card-2);}
+.dd-item.danger{color:var(--ko);}
+.dd-item svg{width:14px;height:14px;fill:currentColor;flex-shrink:0;}
 .theme-switch{display:flex;gap:2px;background:var(--card-2);border:1px solid var(--border);border-radius:6px;padding:2px;}
-.theme-opt{background:transparent;border:none;border-radius:4px;color:var(--muted);font-size:12px;padding:4px 10px;cursor:pointer;}
+.theme-opt{background:transparent;border:none;border-radius:4px;color:var(--muted);font-size:12px;padding:5px 10px;cursor:pointer;}
 html:not([data-theme="light"]) .theme-opt[data-set="dark"],html[data-theme="light"] .theme-opt[data-set="light"]{color:var(--text);background:var(--card);}
-.user-chip{font-size:12px;color:var(--muted);}
-
+/* I colori del logo PDE sono pensati per il bianco: sempre su fondo bianco */
+.logo-box{background:#fff;border-radius:8px;padding:5px 12px;display:inline-flex;align-items:center;}
+.home-welcome{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--border);
+  border-radius:16px;padding:14px 20px 16px;margin:0 auto 18px;max-width:420px;}
+.home-welcome .hw-txt{font-family:Montserrat,'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#1f6fe5;}
 main{max-width:1320px;margin:0 auto;padding:22px 24px 60px;}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;}
 .card h2{font-size:17px;margin-bottom:12px;}
@@ -183,8 +207,9 @@ pre.mail{white-space:pre-wrap;font-family:'DM Mono',monospace;font-size:12px;bac
 .fase-det .pr-meta{align-items:center;}
 
 @media (max-width:760px){
-  header{flex-wrap:wrap;padding:10px 16px;}
-  nav{margin-left:0;order:3;width:100%;}
+  .topbar{padding:0 10px;gap:8px;}
+  #user-short{display:none;}
+  .home-welcome .pde-logo{font-size:20px !important;}
   main{padding:16px;}
   .field.sm{flex:1 1 140px;}
 }
@@ -205,19 +230,34 @@ pre.mail{white-space:pre-wrap;font-family:'DM Mono',monospace;font-size:12px;bac
   </div>
 </div>
 
-<header>
-  <div class="logo-box"><div class="pde-logo" style="font-size:16px" role="img" aria-label="PDE Festival"><div class="pl-text"><div class="pl-name"><b>PDE</b><span>FESTIVAL</span></div><div class="pl-tag"><i class="c0">GESTIONE</i> <i class="c1">FESTIVAL</i> <i class="c2">E FIERE</i></div></div><div class="pl-wing"></div></div></div>
+<header class="topbar">
   <nav>
     <button class="nav-btn active" data-view="elenco">Pratiche</button>
     <button class="nav-btn" data-view="nuova">+ Nuova da mail</button>
   </nav>
-  <div class="hdr-right">
-    <div class="theme-switch" role="group" aria-label="Tema">
-      <button class="theme-opt" data-set="dark" onclick="setTheme('dark')">Scuro</button>
-      <button class="theme-opt" data-set="light" onclick="setTheme('light')">Chiaro</button>
+  <div class="topbar-right">
+    <div class="user-menu-wrap">
+      <button class="user-btn" id="user-btn" aria-haspopup="true">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        <span id="user-short">Account</span>
+        <svg viewBox="0 0 24 24" style="width:10px;height:10px"><path d="M7 10l5 5 5-5z"/></svg>
+      </button>
+      <div class="user-dd" id="user-dd">
+        <div class="user-dd-email" id="user-email"></div>
+        <div class="dd-row"><span class="dd-label">Tema</span><div class="theme-switch" role="group" aria-label="Tema">
+          <button class="theme-opt" data-set="light" onclick="setTheme('light')">&#9728; Chiaro</button>
+          <button class="theme-opt" data-set="dark" onclick="setTheme('dark')">&#9790; Scuro</button>
+        </div></div>
+        <button class="dd-item" id="pw-btn">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>
+          Cambia password
+        </button>
+        <button class="dd-item danger" id="logout-btn">
+          <svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+          Esci
+        </button>
+      </div>
     </div>
-    <span class="user-chip" id="user-chip"></span>
-    <button class="btn btn-sec btn-sm" id="logout-btn">Esci</button>
   </div>
 </header>
 
@@ -226,6 +266,7 @@ pre.mail{white-space:pre-wrap;font-family:'DM Mono',monospace;font-size:12px;bac
 
   <!-- ═════════ ELENCO PRATICHE ═════════ -->
   <section id="view-elenco">
+    <div class="home-welcome"><span class="hw-txt">Benvenuto in</span><div class="pde-logo" style="font-size:26px" role="img" aria-label="PDE Festival"><div class="pl-text"><div class="pl-name"><b>PDE</b><span>FESTIVAL</span></div><div class="pl-tag"><i class="c0">GESTIONE</i> <i class="c1">FESTIVAL</i> <i class="c2">E FIERE</i></div></div><div class="pl-wing"></div></div></div>
     <div class="kpis" id="kpis"></div>
     <div class="card">
       <div class="toolbar">
@@ -432,7 +473,8 @@ async function avvia(){
   }
   $('login').classList.add('hidden');
   state.me = session.user;
-  $('user-chip').textContent = session.user.email;
+  $('user-email').textContent = session.user.email;
+  $('user-short').textContent = session.user.email.split('@')[0].split('.')[0].replace(/^./, c => c.toUpperCase());
   verificaConnessioni();
   await caricaElenco();
   const id = new URLSearchParams(location.hash.slice(1)).get('pratica');
@@ -449,6 +491,37 @@ $('login-btn').onclick = async () => {
 $('login-pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('login-btn').click(); });
 // Logout solo locale: non disconnette Hub e altre app PDE che condividono la sessione
 $('logout-btn').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); location.reload(); };
+// Menu utente
+$('user-btn').onclick = e => { e.stopPropagation(); $('user-dd').classList.toggle('open'); };
+document.addEventListener('click', e => { if (!e.target.closest('.user-menu-wrap')) $('user-dd').classList.remove('open'); });
+// Cambia password (stesso flusso delle altre app PDE: verifica della vecchia, poi aggiornamento)
+$('pw-btn').onclick = () => {
+  $('user-dd').classList.remove('open');
+  modale(`<h3>Cambia password</h3>
+    <div class="field"><label>Password attuale</label><input type="password" id="pw-old" autocomplete="current-password"></div>
+    <div class="field" style="margin-top:10px;"><label>Nuova password (almeno 8 caratteri)</label><input type="password" id="pw-new" autocomplete="new-password"></div>
+    <div class="field" style="margin-top:10px;"><label>Ripeti la nuova password</label><input type="password" id="pw-new2" autocomplete="new-password"></div>
+    <div class="err" id="pw-err" style="margin-top:8px;"></div>
+    <div class="row" style="margin-top:12px;"><button class="btn btn-primary" id="pw-ok">Salva</button><button class="btn btn-sec" onclick="chiudiModale()">Annulla</button></div>`);
+  $('pw-ok').onclick = async () => {
+    const vecchia = $('pw-old').value, nuova = $('pw-new').value, ripeti = $('pw-new2').value, err = $('pw-err');
+    err.textContent = '';
+    if (!vecchia || !nuova || !ripeti) { err.textContent = 'Compila tutti i campi.'; return; }
+    if (nuova.length < 8) { err.textContent = 'La nuova password deve avere almeno 8 caratteri.'; return; }
+    if (nuova !== ripeti) { err.textContent = 'Le due nuove password non coincidono.'; return; }
+    if (nuova === vecchia) { err.textContent = 'La nuova password deve essere diversa dalla vecchia.'; return; }
+    $('pw-ok').disabled = true;
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) { err.textContent = 'Sessione scaduta: esci e rientra.'; return; }
+      const { error: e1 } = await sb.auth.signInWithPassword({ email: user.email, password: vecchia });
+      if (e1) { err.textContent = 'La password attuale non è corretta.'; return; }
+      const { error } = await sb.auth.updateUser({ password: nuova });
+      if (error) { err.textContent = error.message; return; }
+      chiudiModale(); toast('Password cambiata');
+    } finally { if ($('pw-ok')) $('pw-ok').disabled = false; }
+  };
+};
 
 // Inviare ordini richiede l'accesso RPN amministratore; leggere titoli ed evasione
 // l'account Messaggerie personale: si collegano entrambi in BookUp → Accessi.
