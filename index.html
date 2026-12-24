@@ -728,8 +728,9 @@ const MESI = { gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 
   gen: 1, feb: 2, mar: 3, apr: 4, mag: 5, giu: 6, lug: 7, ago: 8, set: 9, ott: 10, nov: 11, dic: 12 };
 const RE_MESE = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic';
 function annoDefault(m, d){
-  const oggi = new Date(); let y = oggi.getFullYear();
-  if (new Date(y, m - 1, d) < new Date(oggi.getFullYear(), oggi.getMonth() - 2, 1)) y++;   // mese già passato da un pezzo → anno prossimo
+  const oggi = new Date(), soglia = new Date(oggi.getFullYear(), oggi.getMonth() - 2, 1); let y = oggi.getFullYear();
+  if (new Date(y, m - 1, d) < soglia) y++;                  // mese già passato da un pezzo → anno prossimo
+  else if (new Date(y - 1, m - 1, d) >= soglia) y--;        // a gennaio "20 dicembre" è appena passato → anno scorso
   return y;
 }
 // Tutte le date del testo con posizione: 12/10/2026, 12/10/26, 12/10, 12 ottobre (2026), "dal 10 al 12 ottobre"
